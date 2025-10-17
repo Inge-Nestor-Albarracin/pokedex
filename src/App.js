@@ -1,11 +1,15 @@
-import React from "react";
-import Tableta from "./componentes/table"; 
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Table from "./componentes/newtable";
+import PokemonDetail from "./componentes/PokemonDetails";
 
 function App() {
   return (
-    <div >
-      <Tableta></Tableta>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Table />} />
+        <Route path="/pokemon/:name" element={<PokemonDetail />} />
+      </Routes>
+    </Router>
   );
 }
 
